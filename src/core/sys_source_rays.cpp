@@ -141,8 +141,8 @@ SourceRays::add_ray (const light::Ray &ray, const Element *ref)
     {
       if (ref)
         r = ref->get_transform_to (*this).transform_line (ray);
-      else
-        r = ref->get_local_transform ().transform_line (ray);
+      else // ray is in global coordinates: this element's global to local transform
+        r = get_local_transform ().transform_line (ray);
     }
 }
 
