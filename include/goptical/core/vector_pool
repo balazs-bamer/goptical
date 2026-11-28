@@ -182,7 +182,8 @@ class vector_pool
   add_block ()
   {
     const void *hint = _blocks.empty () ? 0 : (const void *)_blocks.front ();
-    X *b = (X *)_allocator.allocate (block_size, hint);
+    // allocator_traits, since C++20 removed std::allocator::allocate (n, hint)
+    X *b = std::allocator_traits<Allocator>::allocate (_allocator, block_size, hint);
 
     _free_count += block_size;
     _blocks.push_back (b);
