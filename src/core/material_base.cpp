@@ -24,7 +24,6 @@
 
 #include <goptical/core/io/rgb.hpp>
 #include <goptical/core/material/base.hpp>
-#include <iostream>
 
 namespace goptical
 {
@@ -32,15 +31,9 @@ namespace goptical
 namespace material
 {
 
-Base::Base () : _temperature (20.0)
-{
-  std::cout << "material created" << std::endl;
-}
+Base::Base () : _temperature (20.0) {}
 
-Base::Base (const std::string &name_) : _temperature (20.0), name (name_)
-{
-  std::cout << "material created " << name << std::endl;
-}
+Base::Base (const std::string &name_) : _temperature (20.0), name (name_) {}
 
 Base::~Base () {}
 
